@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>X Archive Explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="header-left">
+        <a href="index.html"><div class="title">X Archive <em>Explorer</em></div></a>
+        <div class="subtitle">x bookmarks & likes — searchable personal archive</div>
+      </div>
+
+    </div>
+
+    <div class="tabs-nav">
+      <button class="tab-btn active" id="tab-bookmarks">
+        <i class="ti ti-bookmark"></i> Bookmarks
+      </button>
+      <button class="tab-btn" id="tab-likes">
+        <i class="ti ti-heart"></i> Likes
+      </button>
+    </div>
+
+    <div class="stat-bar">
+      <div class="stat-item"><strong id="s-total">0</strong> item</div>
+      <div class="stat-item"><strong id="s-photo">0</strong> with image</div>
+      <div class="stat-item"><strong id="s-video">0</strong> with video/gif</div>
+      <div class="stat-item"><strong id="s-text">0</strong> text only</div>
+    </div>
+
+    <div id="upload-section">
+      <div class="upload-area" id="upload-zone" onclick="document.getElementById('file-input').click()">
+        <i class="ti ti-upload"></i>
+        <p>Drag and drop JSON file or click</p>
+        <p class="upload-hint">.json format supported</p>
+      </div>
+      <input type="file" id="file-input" accept=".json">
+      <div style="text-align:center;">
+        <button class="btn-demo" id="btn-demo">start with demo data</button>
+      </div>
+    </div>
+
+    <div id="main-ui" style="display:none;">
+      <div class="search-row">
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="search tweet content, username...">
+        </div>
+        <select class="dd-select" id="sort-sel">
+          <option value="date-desc">Newest</option>
+          <option value="date-asc">Oldest</option>
+          <option value="likes">Most liked</option>
+          <option value="views">Most viewed</option>
+          <option value="bookmarks">Most bookmarked</option>
+        </select>
+        <select class="dd-select" id="media-sel">
+          <option value="all">All media</option>
+          <option value="photo">With image</option>
+          <option value="video">With video/gif</option>
+          <option value="none">Text only</option>
+        </select>
+        <label class="hide-broken-label">
+          <input type="checkbox" id="hide-broken-chk">
+          <span>Hide Deleted</span>
+        </label>
+        <button class="pg-btn" id="btn-reupload" title="Upload new JSON data" style="margin-top: 0;">
+          <i class="ti ti-upload"></i> Update Data
+        </button>
+      </div>
+
+      <div class="result-row">
+        <div class="result-line" id="result-line"></div>
+        <div class="perpage-wrap">
+          <span class="perpage-label">per page</span>
+          <select class="dd-select" id="perpage-sel">
+            <option value="48">48</option>
+            <option value="72">72</option>
+            <option value="96">96</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="masonry" id="card-grid"></div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
